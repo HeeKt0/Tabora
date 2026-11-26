@@ -1,22 +1,73 @@
-# Tabora — *Your browser remembers.*
+# 🧠 Tabora — *مرورگر شما به خاطر می‌سپارد*
 
-Tabora is a privacy-first Chrome Manifest V3 extension that turns your browser into a structured personal memory and workspace manager.
+> ✨ **حافظهٔ شخصی و مدیریت فضای کاری برای مرورگر کروم**
+>
+> **Tabora** کمک می‌کند تب‌های باز را سازمان‌دهی کنید، صفحات مهم را با یادداشت و برچسب ذخیره نمایید، جلسات تحقیقاتی خود را مدیریت کنید و اطلاعات ذخیره‌شده را با جست‌وجوی هوشمند و زبان طبیعی به‌سرعت پیدا کنید.
 
-## Features
-- **Smart Dashboard**: View open tabs, active workspaces, recently saved pages, recently accessed pages inside Tabora, and archived items.
-- **Tab Management**: Group open tabs by workspace or window, detect duplicate tabs, move tabs between workspaces, save or archive tabs without losing metadata, and bulk-close with explicit confirmation.
-- **Smart Page Memory**: One-click save from the popup (`Alt+Shift+S` for instant quick-save) with title, URL, favicon, auto-extracted description, workspace, tags, collections, and personal notes.
-- **Natural-Language & Advanced Search**: Ask naturally (e.g., *"Find the website where I learned about Blender animations last week"*) via the `Ctrl+K` / `Cmd+K` Command Search palette or the Search Results screen with workspace, collection, date, and archive filters.
-- **Backup & Export**: Full JSON export/import (Merge or Replace), RFC-4180 CSV export, and complete local data deletion.
-- **Privacy First**: All data is stored locally in IndexedDB. Minimal permissions (`tabs`, `activeTab`, `scripting`, `storage`). Never auto-closes tabs or transmits browsing data without explicit user consent.
+## 🚀 ویژگی‌های اصلی
 
-## Installation (Chrome / Chromium)
-1. Unzip `tabora-extension.zip` to a local folder.
-2. Open `chrome://extensions` in Chrome.
-3. Enable **Developer mode** (top-right toggle).
-4. Click **Load unpacked** and select the unzipped `tabora` folder (containing `manifest.json`).
+* ⚡ **داشبورد هوشمند (Smart Dashboard):** نمایش آنی تب‌های باز، فضاهای کاری فعال، صفحات اخیراً ذخیره‌شده، صفحات اخیراً بازشده در Tabora، موارد آرشیوشده و جست‌وجوی سریع.
 
-## Running Tests
-```bash
+* 🗂️ **مدیریت پیشرفتهٔ تب‌ها (All Tabs):** نمایش تمام تب‌های باز، گروه‌بندی بر اساس فضای کاری یا پنجره، جست‌وجو در عنوان و نشانی، شناسایی تب‌های تکراری، جابه‌جایی تب‌ها بین فضاهای کاری، ذخیره یا آرشیو بدون از دست دادن اطلاعات و بستن گروهی با تأیید صریح کاربر.
+
+* 🔖 **حافظهٔ هوشمند صفحات (Saved Pages):** ذخیرهٔ تک‌کلیکی صفحهٔ فعلی با عنوان، نشانی (URL)، آیکون سایت (Favicon)، توضیحات خودکار متا، تاریخ ذخیره، برچسب‌ها، دسته‌بندی (Collection)، فضای کاری و یادداشت‌های شخصی.
+
+* 🔍 **جست‌وجوی زبان طبیعی و پیشرفته (Command Palette):** پشتیبانی از رابط جست‌وجوی سریع با میانبر `Ctrl+K` / `Cmd+K` و درک عبارت‌های طبیعی و زمانی (مانند: *«صفحه‌ای که هفتهٔ گذشته دربارهٔ انیمیشن‌های بلندر یاد گرفتم»*) به همراه فیلترهای تاریخ، فضای کاری، کلکسیون و آرشیو.
+
+* 🧩 **سیستم فضاهای کاری (Workspaces):** شامل ۵ فضای کاری پیش‌فرض (🏠 **Personal**، 🔬 **Research**، 💻 **Development**، 🎓 **Learning**، 🛍️ **Shopping**) و امکان ساخت فضاهای کاری سفارشی با آیکون، رنگ، توضیحات و یادداشت‌های اختصاصی.
+
+* 💾 **پشتیبان‌گیری و خروجی (Backup & Export):** خروجی کامل JSON، بازیابی و ادغام (Merge / Replace) از فایل JSON، خروجی CSV سازگار با اکسل و حذف کامل داده‌های محلی با تأیید دو مرحله‌ای.
+
+* 🎨 **طراحی و شخصی‌سازی (Appearance):** پشتیبانی از تم‌های **System**، **Light**، **Dark** و **Midnight**، انتخاب رنگ اصلی و تنظیم چگالی رابط کاربری (**Comfortable** / **Compact**).
+
+## 🖥️ صفحات اصلی افزونه
+
+| صفحه | آیکون | کاربرد | 
+| ----- | ----- | ----- | 
+| **Dashboard** | ⚡ | نمای کلی از تب‌های باز، فضاهای کاری، آخرین ذخیره‌ها و آرشیو | 
+| **All Tabs** | 🗂️ | مدیریت، گروه‌بندی، کشف تب‌های تکراری و عملیات گروهی روی تب‌ها | 
+| **Saved Pages** | 🔖 | مرور، مرتب‌سازی، فیلتر و ویرایش صفحات ذخیره‌شده و کلکسیون‌ها | 
+| **Workspaces** | 🧩 | مدیریت فضاهای کاری، یادداشت‌های اختصاصی و تب‌های مرتبط | 
+| **Archive** | 📦 | نگهداری صفحات و تب‌های آرشیوشده با امکان بازیابی کامل | 
+| **Search Results** | 🔍 | جست‌وجوی پیشرفته با فیلترهای ترکیبی و درک زبان طبیعی | 
+| **Settings** | ⚙️ | تنظیمات حریم خصوصی، پشتیبان‌گیری JSON/CSV و پاک‌سازی داده‌ها | 
+| **Appearance** | 🎨 | انتخاب تم، رنگ تاکیدی، چگالی نمایش و ویجت‌های داشبورد | 
+| **About** | ℹ️ | معرفی معماری محلی و راهنمای میانبرهای صفحه‌کلید | 
+
+## ⌨️ میانبرهای صفحه‌کلید
+
+| میانبر | عملکرد | 
+| ----- | ----- | 
+| `Ctrl+K` / `Cmd+K` | باز کردن جست‌وجوی سریع (Command Search) در محیط Tabora | 
+| `Alt+Shift+M` | باز کردن جست‌وجوی سراسری Tabora از هر تب مرورگر | 
+| `Alt+Shift+S` | ذخیرهٔ سریع تب فعال در فضای کاری پیش‌فرض | 
+
+## 🛠️ نصب در مرورگر کروم (Load Unpacked)
+
+1. 📦 فایل `tabora-extension.zip` را از حالت فشرده خارج (Extract) کنید.
+
+2. 🌐 در مرورگر کروم به نشانی `chrome://extensions` بروید.
+
+3. 🔧 گزینهٔ **Developer mode** (در گوشهٔ بالا سمت راست) را فعال کنید.
+
+4. 📂 روی **Load unpacked** کلیک کرده و پوشهٔ `tabora` (حاوی فایل `manifest.json`) را انتخاب نمایید.
+
+## 🔒 معماری، مدل‌های داده و حریم خصوصی
+
+> 🛡️ **حریم خصوصی در اولویت است:** Tabora هیچ دادهٔ مروری را بدون رضایت صریح شما به بیرون ارسال نمی‌کند و هرگز تب‌هایتان را به‌صورت خودکار نمی‌بندد.
+
+* 🗄️ **ذخیره‌سازی ۱۰۰٪ محلی:** تمامی داده‌ها در **IndexedDB** مرورگر ذخیره می‌شوند.
+
+* 📐 **مدل‌های تایپ‌شده (`src/types/models.d.ts`):** شامل `TabSnapshot`، `SavedPage`، `Workspace`، `Collection`، `Tag`، `Note`، `ArchiveEntry` و `UserPreferences`.
+
+* 🔑 **دسترسی‌های حداقلی:** تنها دسترسی‌های ضروری (`tabs`، `activeTab`، `scripting`، `storage`) در `manifest.json` درخواست شده‌اند.
+
+## 🧪 اجرای تست‌ها
+
+این پروژه بدون نیاز به وابستگی خارجی (Zero-dependency) و با تست‌رانر داخلی Node.js تست می‌شود:
+
+```
 npm test
+
+
 ```
