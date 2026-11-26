@@ -1,0 +1,10 @@
+{
+  "name": "tabora",
+  "version": "1.0.0",
+  "description": "Tabora — Your browser remembers. Chrome Extension & Workspace Memory Manager.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/core.test.js"
+  },
+  "license": "MIT"
+}

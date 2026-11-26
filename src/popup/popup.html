@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabora</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <header class="popup-header">
+      <div class="brand">
+        <img src="../../icons/icon32.png" alt="Tabora" class="brand-logo" />
+        <div>
+          <h1 class="brand-name">Tabora</h1>
+          <p class="brand-tagline">Your browser remembers.</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="btn-cmd-search" class="icon-btn" title="Open Command Search (Alt+Shift+M)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+        </button>
+        <button id="btn-open-app" class="btn-secondary-sm">Open App</button>
+      </div>
+    </header>
+
+    <section class="stats-strip" id="stats-strip">
+      <div class="stat-pill"><strong id="stat-tabs">0</strong> Open Tabs</div>
+      <div class="stat-pill"><strong id="stat-saved">0</strong> Saved</div>
+      <div class="stat-pill warn hidden" id="stat-dups"><strong id="stat-dup-count">0</strong> Duplicates</div>
+    </section>
+
+    <section class="capture-card" id="capture-card">
+      <div class="capture-header">
+        <span class="section-label">Current Tab</span>
+        <span id="saved-badge" class="saved-badge hidden">Saved in Memory</span>
+      </div>
+
+      <div class="page-preview">
+        <img id="tab-favicon" class="favicon" src="../../icons/icon32.png" alt="" />
+        <div class="page-meta">
+          <input id="input-title" type="text" class="title-input" placeholder="Page title" />
+          <div id="tab-url" class="url-text">Loading active tab...</div>
+        </div>
+      </div>
+
+      <div id="suggestion-bar" class="suggestion-bar hidden">
+        <span>Suggested: <strong id="suggestion-label"></strong></span>
+        <button id="btn-apply-suggestion" class="link-btn" type="button">Apply</button>
+      </div>
+
+      <div class="form-row">
+        <label for="select-workspace">Workspace</label>
+        <select id="select-workspace"></select>
+      </div>
+
+      <div class="form-row">
+        <label for="input-tags">Tags</label>
+        <input id="input-tags" type="text" placeholder="e.g. blender, 3d, tutorial (comma separated)" />
+      </div>
+
+      <details class="notes-toggle">
+        <summary>Add description or notes</summary>
+        <textarea id="input-description" rows="2" placeholder="Page description..."></textarea>
+        <textarea id="input-notes" rows="2" placeholder="Personal notes for future recall..."></textarea>
+      </details>
+
+      <div class="capture-actions">
+        <button id="btn-save-page" class="btn-primary" type="button">Save to Tabora</button>
+      </div>
+      <div id="save-feedback" class="feedback hidden"></div>
+    </section>
+
+    <section class="quick-search-section">
+      <div class="search-box">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input id="popup-search" type="text" placeholder="Search memory (e.g. Blender last week)..." />
+      </div>
+      <div id="popup-results" class="results-list"></div>
+    </section>
+  </div>
+
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

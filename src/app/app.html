@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tabora — Your browser remembers.</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div class="app-layout" id="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <img src="../../icons/icon48.png" alt="Tabora" class="brand-logo" />
+        <div>
+          <div class="brand-title">Tabora</div>
+          <div class="brand-sub">Your browser remembers.</div>
+        </div>
+      </div>
+
+      <button id="sidebar-cmd-btn" class="cmd-trigger" type="button">
+        <span>Quick Search...</span>
+        <kbd>Ctrl+K</kbd>
+      </button>
+
+      <nav class="nav-list" id="nav-list">
+        <button class="nav-item active" data-screen="dashboard">
+          <span class="nav-icon">⚡</span><span>Dashboard</span>
+        </button>
+        <button class="nav-item" data-screen="tabs">
+          <span class="nav-icon">🗂️</span><span>All Tabs</span>
+          <span class="nav-badge" id="nav-badge-tabs">0</span>
+        </button>
+        <button class="nav-item" data-screen="saved">
+          <span class="nav-icon">🔖</span><span>Saved Pages</span>
+          <span class="nav-badge" id="nav-badge-saved">0</span>
+        </button>
+        <button class="nav-item" data-screen="workspaces">
+          <span class="nav-icon">🧩</span><span>Workspaces</span>
+        </button>
+        <button class="nav-item" data-screen="archive">
+          <span class="nav-icon">📦</span><span>Archive</span>
+          <span class="nav-badge" id="nav-badge-archive">0</span>
+        </button>
+        <button class="nav-item" data-screen="search">
+          <span class="nav-icon">🔍</span><span>Search Results</span>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="nav-item" data-screen="settings">
+          <span class="nav-icon">⚙️</span><span>Settings</span>
+        </button>
+        <button class="nav-item" data-screen="appearance">
+          <span class="nav-icon">🎨</span><span>Appearance</span>
+        </button>
+        <button class="nav-item" data-screen="about">
+          <span class="nav-icon">ℹ️</span><span>About</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button id="btn-new-page-global" class="btn-primary btn-full" type="button">+ Save Page</button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 id="screen-title" class="screen-title">Dashboard</h1>
+          <span id="screen-subtitle" class="screen-subtitle"></span>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-search">
+            <input id="topbar-search-input" type="text" placeholder="Ask Tabora (e.g. Blender animations last week)..." />
+            <button id="topbar-search-go" class="btn-secondary-sm" type="button">Search</button>
+          </div>
+          <button id="btn-refresh-tabs" class="btn-secondary-sm" type="button" title="Refresh open tabs">↻ Sync Tabs</button>
+        </div>
+      </header>
+
+      <div id="screen-content" class="screen-content"></div>
+    </main>
+  </div>
+
+  <!-- Command Search Modal (Ctrl+K / Cmd+K) -->
+  <div id="cmd-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="cmd-palette">
+      <div class="cmd-input-row">
+        <span class="cmd-icon">🔍</span>
+        <input id="cmd-input" type="text" placeholder="Search saved pages, open tabs, workspaces, or ask naturally..." autocomplete="off" />
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-parsed-info" class="cmd-parsed-info hidden"></div>
+      <div id="cmd-results" class="cmd-results"></div>
+      <div class="cmd-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>Enter</kbd> Open</span>
+        <span><kbd>Esc</kbd> Close</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Generic Form / Confirm Modal -->
+  <div id="generic-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button id="modal-close" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-footer" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
